@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.vite/
+# original design-kit download and loose source images (copies live in design/)
+bees-design-kit/
+bees-design-kit.zip
+/*.jpg
+/*.jpeg
+/*.webp
