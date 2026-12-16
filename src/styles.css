@@ -88,7 +88,12 @@ h2 { font-size: 2.1rem; }
 h3 { font-size: 1.35rem; }
 p { margin: 0; line-height: 1.45; }
 
-.subtle { opacity: 0.85; text-align: center; }
+.subtle {
+  text-align: center;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: rgba(255, 243, 196, 0.8);
+}
 
 button {
   font: inherit;

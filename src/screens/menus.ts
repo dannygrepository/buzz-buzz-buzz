@@ -3,6 +3,8 @@ import { LESSONS, LEVELS, MOVES } from '../data/moves';
 import { lessonDone, levelUnlocked, load } from '../state';
 import { demoPose, drawBee } from '../draw/bee';
 import { sfx } from '../audio/sfx';
+import { stopCamera } from '../pose/camera';
+import { withCamera } from './camera';
 
 /** A little canvas with the bee dancing a move on loop. */
 export function beeCanvas(width: number, height: number, moveAt: () => Parameters<typeof demoPose>[0], loop = 1.2) {
@@ -24,6 +26,7 @@ export function beeCanvas(width: number, height: number, moveAt: () => Parameter
 }
 
 register('title', (el) => {
+  stopCamera();
   const moves = ['armsUp', 'hipsLeft', 'armsRight', 'turnWiggle', 'jump'] as const;
   const bee = beeCanvas(170, 190, () => moves[Math.floor(performance.now() / 2400) % moves.length], 1.2);
   el.append(
@@ -52,7 +55,7 @@ register('lessons', (el) => {
         const seen = load().lessonMoves[lesson.id]?.length ?? 0;
         return h(
           'button.card',
-          { onclick: () => { sfx.click(); go('lesson', { lesson: lesson.id }); } },
+          { onclick: () => { sfx.click(); withCamera('lesson', { lesson: lesson.id }, () => go('lesson', { lesson: lesson.id, noCam: true })); } },
           h('span.num', {}, String(lesson.id)),
           h(
             'span.body',
@@ -82,7 +85,7 @@ register('levels', (el) => {
         const stars = load().bestStars[level.id] ?? 0;
         return h(
           'button.card',
-          { disabled: !open, onclick: () => { sfx.click(); go('game', { level: level.id }); } },
+          { disabled: !open, onclick: () => { sfx.click(); withCamera('game', { level: level.id }); } },
           h('span.num', {}, String(level.id)),
           h(
             'span.body',

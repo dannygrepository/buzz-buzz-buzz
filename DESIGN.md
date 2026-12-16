@@ -173,6 +173,15 @@ Recorded from the design-to-app interview on 2026-12-16. "Claude's call" marks a
 - **Persistence:** `localStorage` stores finished lessons and best stars per level.
 - **Hosting:** GitHub Pages, deployed by a GitHub Actions workflow. Pages serves over HTTPS, which the camera needs.
 
+### Tuning decided during the build (Claude's call, 2026-12-16)
+- **Arms left / right:** raise that arm up high, as the sketch's "Arms left" bee does. The demo bee works like a mirror, so its screen-left arm is your left arm.
+- **Cue rhythm:** one cue at the start of every bar (2.4 s apart at 100 BPM). A rest bar always follows "turn around and wiggle", and no move appears three times in a row. Levels 2 and 3 lean towards their newest moves.
+- **Freshness:** a move only counts if you were out of it within the last 1.2 s, so holding your arms up the whole song doesn't score.
+- **Scoring:** Perfect is 100 points and Good is 50. The multiplier is ×1, rising by 1 every 8 hits in a row, up to ×4.
+- **Hive:** a new bee joins every 4 hits in a row, up to 16. Misses never take bees away.
+- **Stars:** finishing earns 1 star. Accuracy counts a Perfect as 1 and a Good as 0.6; 50% earns 2 stars and 80% earns 3.
+- **Lessons:** hold the move for 0.3 s to earn the tick.
+
 ### Repo
 - **Name:** `dannygrepository/buzz-buzz-buzz`
 - **Visibility:** Public (confirmed)

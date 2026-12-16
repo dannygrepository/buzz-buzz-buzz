@@ -57,7 +57,7 @@ export function demoPose(move: MoveId | null, t: number): BeePose {
       p.armR = 0.35 + k * 2.4;
       break;
     case 'armsUp':
-      p.armL = p.armR = 0.35 + k * 2.6;
+      p.armL = p.armR = 0.35 + k * 2.15;
       p.squash = 1 + k * 0.06;
       break;
     case 'hipsLeft':
@@ -191,6 +191,8 @@ export function drawBee(
     ctx.fill();
   }
   ctx.restore();
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 40, 48, 0, 0, Math.PI * 2);
   ctx.stroke();
   if (back) {
     // Stinger and a fuzzy little bum.
@@ -231,8 +233,10 @@ export function drawBee(
     ctx.stroke();
     ctx.lineWidth = line;
   };
-  arm(-1, pose.armL);
-  arm(1, pose.armR);
+  // Low arms go behind the head; raised arms are drawn after it, in front.
+  const RAISED = 1.8;
+  if (pose.armL < RAISED) arm(-1, pose.armL);
+  if (pose.armR < RAISED) arm(1, pose.armR);
 
   // Head.
   const hx = hipX * 0.2;
@@ -283,6 +287,8 @@ export function drawBee(
   } else {
     wings();
   }
+  if (pose.armL >= RAISED) arm(-1, pose.armL);
+  if (pose.armR >= RAISED) arm(1, pose.armR);
 
   ctx.restore();
 }
