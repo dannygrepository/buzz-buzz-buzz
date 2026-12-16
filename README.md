@@ -7,7 +7,7 @@ A camera dance game for honeybees, from episode 1 of a series about designing pl
 You play a young forager. First you learn 9 moves in three lessons (Arms, Hips, Legs) by copying a cartoon bee; the camera ticks off each move when it sees you do it. Then you dance them in time to the music. Every move you land makes the meadow bloom, and every streak brings more of your hive flying in to dance with you.
 
 ▶️ **Watch the episode:** _link coming soon_
-🌼 **Play it:** _link coming soon_
+🌼 **Play it:** https://dannygrepository.github.io/buzz-buzz-buzz/
 
 ## How to run
 
